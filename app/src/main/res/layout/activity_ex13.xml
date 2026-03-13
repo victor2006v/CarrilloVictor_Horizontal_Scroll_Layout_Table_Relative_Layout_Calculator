@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#EAEAEA">
+
+    <View
+        android:id="@+id/topRightPink"
+        android:layout_width="80dp"
+        android:layout_height="100dp"
+        android:layout_alignParentRight="true"
+        android:layout_alignParentTop="true"
+        android:background="#E91E63" />
+
+    <View
+        android:id="@+id/topPurple"
+        android:layout_width="120dp"
+        android:layout_height="100dp"
+        android:layout_alignParentTop="true"
+        android:layout_toLeftOf="@id/topRightPink"
+        android:background="#512DA8" />
+
+    <View
+        android:id="@+id/topLeftWhite"
+        android:layout_width="match_parent"
+        android:layout_height="100dp"
+        android:layout_alignParentLeft="true"
+        android:layout_alignParentTop="true"
+        android:layout_toLeftOf="@id/topPurple"
+        android:background="#FFFFFF" />
+
+    <View
+        android:id="@+id/bottomOrange"
+        android:layout_width="120dp"
+        android:layout_height="250dp"
+        android:layout_alignParentLeft="true"
+        android:layout_alignParentBottom="true"
+        android:background="#FF9800" />
+
+    <View
+        android:id="@+id/bottomRightPink"
+        android:layout_width="match_parent"
+        android:layout_height="250dp"
+        android:layout_alignTop="@id/bottomOrange"
+        android:layout_toRightOf="@id/bottomOrange"
+        android:layout_alignParentRight="true"
+        android:layout_alignParentBottom="true"
+        android:background="#E91E63" />
+
+    <View
+        android:id="@+id/middleTeal"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_below="@id/topPurple"
+        android:layout_above="@id/bottomOrange"
+        android:background="#26A69A" />
+
+</RelativeLayout>
