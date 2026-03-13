@@ -100,6 +100,6 @@ class Exercise14Activity : AppCompatActivity() {
             tvDisplay.text = result.toString()
         }
 
-        isNewOperation = true // Ready for a new calculation
+        isNewOperation = true
     }
 }
