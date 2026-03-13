@@ -1,9 +1,11 @@
+package com.victor.carrillovictor_horizontal_scroll_tablelayout_relativelayout_calculadora
+
 import android.os.Bundle
 import android.widget.Button
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 
-class MainActivity : AppCompatActivity() {
+class Exercise14Activity : AppCompatActivity() {
 
     // Variables to hold our calculation data
     private lateinit var tvDisplay: TextView
@@ -13,14 +15,12 @@ class MainActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-
-        // IMPORTANT: Change "activity_calculator" if your XML file is named something else (like "activity_main")
-        setContentView(R.layout.activity_calculator)
+        setContentView(R.layout.activity_ex14)
 
         // Link the screen
         tvDisplay = findViewById(R.id.tvDisplay)
 
-        // 1. Setup Number Buttons
+        //Setup Number Buttons
         val numberButtons = listOf(
             R.id.btn0, R.id.btn1, R.id.btn2, R.id.btn3, R.id.btn4,
             R.id.btn5, R.id.btn6, R.id.btn7, R.id.btn8, R.id.btn9
@@ -33,13 +33,13 @@ class MainActivity : AppCompatActivity() {
             }
         }
 
-        // 2. Setup Operator Buttons
+        //Setup Operator Buttons
         findViewById<Button>(R.id.btnAdd).setOnClickListener { onOperatorClick("+") }
         findViewById<Button>(R.id.btnSubtract).setOnClickListener { onOperatorClick("-") }
         findViewById<Button>(R.id.btnMultiply).setOnClickListener { onOperatorClick("*") }
         findViewById<Button>(R.id.btnDivide).setOnClickListener { onOperatorClick("/") }
 
-        // 3. Setup Clear Button (C)
+        //Setup Clear Button (C)
         findViewById<Button>(R.id.btnClear).setOnClickListener {
             tvDisplay.text = "0"
             firstOperand = 0.0
@@ -47,7 +47,7 @@ class MainActivity : AppCompatActivity() {
             isNewOperation = true
         }
 
-        // 4. Setup Equals Button (=)
+        //Setup Equals Button (=)
         findViewById<Button>(R.id.btnEquals).setOnClickListener {
             onEqualsClick()
         }
@@ -59,12 +59,23 @@ class MainActivity : AppCompatActivity() {
             tvDisplay.text = number
             isNewOperation = false
         } else {
-            tvDisplay.append(number)
+            // Avoid multiple zeros if display is "0"
+            if (tvDisplay.text.toString() == "0") {
+                tvDisplay.text = number
+            } else {
+                tvDisplay.append(number)
+            }
         }
     }
 
     // Function to handle pressing +, -, *, /
     private fun onOperatorClick(op: String) {
+        // NEW: If we already have an operator and the user just typed a number,
+        // calculate the intermediate result before moving on!
+        if (operator.isNotEmpty() && !isNewOperation) {
+            onEqualsClick()
+        }
+
         firstOperand = tvDisplay.text.toString().toDoubleOrNull() ?: 0.0
         operator = op
         isNewOperation = true // Next number typed should clear the screen
